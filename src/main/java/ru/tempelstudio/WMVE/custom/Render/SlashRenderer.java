@@ -13,9 +13,12 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import ru.tempelstudio.WMVE.custom.particles.SlashMark;
 
 import java.util.ArrayList;
@@ -29,95 +32,104 @@ public class SlashRenderer {
     public static final List<SlashMark> MARKS = new ArrayList<>();
 
     public static void render(LevelRenderContext context) {
-
         PoseStack pose = context.poseStack();
         Camera camera = context.gameRenderer().getMainCamera();
-
-        MultiBufferSource.BufferSource buffers = Minecraft.getInstance()
-                .renderBuffers()
-                .bufferSource();
-
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         VertexConsumer vc = buffers.getBuffer(RenderTypes.entityTranslucent(TEXTURE));
-
         Vec3 cam = camera.position();
 
         pose.pushPose();
 
         for (SlashMark mark : MARKS) {
+            Vec3 from = mark.from().subtract(cam);
+            Vec3 to = mark.to().subtract(cam);
 
-            pose.pushPose();
+            Vec3 line = to.subtract(from);
+            double length = line.length();
+            if (length < 1.0E-5) continue;
 
-            pose.translate(
-                    mark.pos().x - cam.x,
-                    mark.pos().y - cam.y,
-                    mark.pos().z - cam.z
-            );
+            Vec3 direction = line.normalize();
+            Vec3 normal = mark.face().getUnitVec3();
 
-            Quaternionf rotation = rotationFromFace(mark.face());
+            Vec3 side = direction.cross(normal);
+            if (side.lengthSqr() < 1.0E-6) continue;
+            side = side.normalize().scale(mark.width() * 0.5);
 
-            pose.mulPose(rotation);
-
-            pose.mulPose(Axis.ZP.rotationDegrees(mark.angle()));
+            float alpha = 1f - mark.age() / (float)mark.lifetime();
 
             Matrix4f mat = pose.last().pose();
 
-            float w = mark.width();
-            float h = mark.length();
+            vertex(vc, mat,
+                    (float)(from.x + side.x),
+                    (float)(from.y + side.y),
+                    (float)(from.z + side.z),
+                    0, 0, alpha);
 
-            float alpha = 1f - mark.age() / (float) mark.lifetime();
+            vertex(vc, mat,
+                    (float)(from.x - side.x),
+                    (float)(from.y - side.y),
+                    (float)(from.z - side.z),
+                    0, 1, alpha);
 
-            vertex(vc, mat, -w, -h, 0, 0, 1, alpha);
-            vertex(vc, mat, -w,  h, 0, 0, 0, alpha);
-            vertex(vc, mat,  w,  h, 0, 1, 0, alpha);
-            vertex(vc, mat,  w, -h, 0, 1, 1, alpha);
+            vertex(vc, mat,
+                    (float)(to.x - side.x),
+                    (float)(to.y - side.y),
+                    (float)(to.z - side.z),
+                    1, 1, alpha);
 
-            pose.popPose();
+            vertex(vc, mat,
+                    (float)(to.x + side.x),
+                    (float)(to.y + side.y),
+                    (float)(to.z + side.z),
+                    1, 0, alpha);
         }
 
         pose.popPose();
-
         buffers.endBatch(RenderTypes.entityTranslucent(TEXTURE));
     }
 
-    private static void vertex(VertexConsumer vc,
-                               Matrix4f mat,
-                               float x,
-                               float y,
-                               float z,
-                               float u,
-                               float v,
-                               float alpha) {
-
+    private static void vertex(VertexConsumer vc, Matrix4f mat, float x, float y, float z, float u, float v, float alpha) {
         vc.addVertex(mat, x, y, z)
                 .setColor(1f, 1f, 1f, alpha)
                 .setUv(u, v)
                 .setLight(LightCoordsUtil.FULL_BRIGHT)
                 .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setNormal(0,0,1);
+                .setNormal(0, 0, 1);
     }
 
-    private static Quaternionf rotationFromFace(Direction face) {
-        return switch (face) {
+    public static Quaternionf getSlashRotation(Vec3 cameraUp, Vec3 cameraLeft, Direction face) {
+        Vec3 normal = face.getUnitVec3();
 
-            case UP -> Axis.XP.rotationDegrees(-90);
+        Vec3 up = cameraUp.subtract(
+                normal.scale(cameraUp.dot(normal))
+        );
 
-            case DOWN -> Axis.XP.rotationDegrees(90);
+        if (up.lengthSqr() < 1.0E-6) {
+            up = cameraLeft.subtract(
+                    normal.scale(cameraLeft.dot(normal))
+            );
+        }
 
-            case NORTH -> new Quaternionf();
+        up = up.normalize();
 
-            case SOUTH -> Axis.YP.rotationDegrees(180);
+        Vec3 right = up.cross(normal).normalize();
 
-            case EAST -> Axis.YP.rotationDegrees(90);
+        Matrix3f basis = new Matrix3f();
 
-            case WEST -> Axis.YP.rotationDegrees(-90);
-        };
+        basis.set(
+                new Vector3f((float) right.x(), (float) right.y(), (float) right.z()),
+                new Vector3f((float) up.x(), (float) up.y(), (float) up.z()),
+                new Vector3f((float) normal.x(), (float) normal.y(), (float) normal.z())
+        );
+
+        return new Quaternionf().setFromNormalized(basis);
     }
     public static void tick() {
         MARKS.replaceAll(mark -> new SlashMark(
-                mark.pos(),
+                mark.from(),
+                mark.to(),
+                mark.blockPos(),
                 mark.face(),
-                mark.angle(),
-                mark.length(),
                 mark.width(),
                 mark.age() + 1,
                 mark.lifetime()

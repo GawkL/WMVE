@@ -1,5 +1,6 @@
 package ru.tempelstudio.WMVE.custom.data;
 
+import net.minecraft.client.Camera;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
@@ -14,6 +15,9 @@ public class ClientState {
     public double swing;
 
     public Vec3 playerPos;
+    public Vec3 cameraUp;
+    public Vec3 cameraLeft;
+    public Camera camera;
     public Vec3 playerCenterPos;
     public Vec3 playerEyePos;
     public Vec3 playerRotation;

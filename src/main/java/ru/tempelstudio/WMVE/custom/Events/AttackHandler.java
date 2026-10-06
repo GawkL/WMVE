@@ -1,11 +1,13 @@
 package ru.tempelstudio.WMVE.custom.Events;
 
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
+import net.minecraft.world.phys.Vec3;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
 import ru.tempelstudio.WMVE.custom.Debug.Debug;
 import ru.tempelstudio.WMVE.custom.Utils.RegexHelper;
@@ -75,6 +77,19 @@ public final class AttackHandler {
     ) {
 
         state.turn = true;
+        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+
+        state.cameraUp = new Vec3(
+                camera.upVector().x(),
+                camera.upVector().y(),
+                camera.upVector().z()
+        ).normalize();
+
+        state.cameraLeft = new Vec3(
+                camera.leftVector().x(),
+                camera.leftVector().y(),
+                camera.leftVector().z()
+        ).normalize();
         state.playerPos =
                 client.player.position();
         state.playerCenterPos =
