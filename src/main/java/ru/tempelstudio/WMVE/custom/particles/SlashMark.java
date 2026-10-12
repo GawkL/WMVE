@@ -6,11 +6,12 @@ import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 
 public record SlashMark(
-        Vec3 from,
-        Vec3 to,
+        Vec3 p0,
+        Vec3 p1,
+        Vec3 p2,
+        Vec3 p3,
         BlockPos blockPos,
         Direction face,
-        float width,
         int age,
         int lifetime
 ) {}
