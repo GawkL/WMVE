@@ -15,7 +15,6 @@ import ru.tempelstudio.WMVE.custom.Render.SlashRenderer;
 import ru.tempelstudio.WMVE.custom.Utils.EntityUtils;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
 import ru.tempelstudio.WMVE.custom.particles.CustomParticles;
-import ru.tempelstudio.WMVE.custom.particles.SlashContext;
 import ru.tempelstudio.WMVE.custom.particles.SlashMark;
 import ru.tempelstudio.WMVE.custom.particles.ParticleMath;
 
@@ -126,13 +125,8 @@ public class GenParticle {
 
         // Расчёт места спавна партикла
         i = state.swing / 2.0;
-        SlashContext context = new SlashContext(
-                state.playerCenterPos,
-                state.playerRotation,
-                state.playerYaw,
-                state.swing
-        );
-        Vec3 spawnPos = ParticleMath.slashParticleSpawnPoint(context, i);
+
+        Vec3 spawnPos = ParticleMath.slashParticleSpawnPoint(state, i);
 
         double x = spawnPos.x;
         double y = spawnPos.y;
