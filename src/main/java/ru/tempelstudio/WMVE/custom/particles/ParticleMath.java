@@ -172,20 +172,20 @@ public final class ParticleMath {
         return side <= forward;
     }
     public static Vec3 slashParticleSpawnPoint(
-            SlashContext context,
+            ClientState state,
             double distance
     ) {
         return new Vec3(
-                context.playerCenter().x
-                        + context.playerRotation().x * distance
-                        + Math.cos(context.playerYaw()),
+                state.playerCenterPos.x
+                        + state.playerRotation.x * distance
+                        + Math.cos(state.playerYaw),
 
-                context.playerCenter().y
-                        + context.playerRotation().y * distance,
+                state.playerCenterPos.y
+                        + state.playerRotation.y * distance,
 
-                context.playerCenter().z
-                        + context.playerRotation().z * distance
-                        + Math.sin(context.playerYaw())
+                state.playerCenterPos.z
+                        + state.playerRotation.z * distance
+                        + Math.sin(state.playerYaw)
         );
     }
 }
