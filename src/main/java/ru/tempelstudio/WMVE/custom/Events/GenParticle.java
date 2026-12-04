@@ -115,6 +115,9 @@ public class GenParticle {
                     previousSide = null;
                 }
             } else {
+                if (hasSurfaceBetween(client, previousPoint, current,face)) {
+                    Vec3 connectionPoint = ParticleMath.findConncectionPoint(previousPoint,current);
+                }
                 // Начинаем новый участок на другой грани
                 previousSide = null;
             }

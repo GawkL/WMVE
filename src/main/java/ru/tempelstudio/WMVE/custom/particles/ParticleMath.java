@@ -1,11 +1,15 @@
 package ru.tempelstudio.WMVE.custom.particles;
 
+import net.fabricmc.loader.impl.lib.sat4j.core.Vec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static java.lang.Math.ceil;
 
 public final class ParticleMath {
 
@@ -72,7 +76,7 @@ public final class ParticleMath {
 
             int count = Math.max(
                     1,
-                    (int) Math.ceil(distance / Math.max(0.01, width))
+                    (int) ceil(distance / Math.max(0.01, width))
             );
 
             Vec3 normal = face.getUnitVec3();
@@ -187,5 +191,18 @@ public final class ParticleMath {
                         + state.playerRotation.z * distance
                         + Math.sin(state.playerYaw)
         );
+    }
+    public static Vec3 findConncectionPoint (
+            Vec3 from,
+            Vec3 to
+    ) {
+        Vec3 point = from.lerp(to,0.5);
+        Vec3 conPoint = new Vec3(
+                (int) point.x,
+                point.y,
+                (int) point.z
+        );
+
+        return conPoint;
     }
 }
