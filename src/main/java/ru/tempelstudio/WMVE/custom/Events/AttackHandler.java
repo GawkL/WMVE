@@ -24,7 +24,9 @@ public final class AttackHandler {
         if (!attackKey.isDown()
                 || state.wasPressed
                 || client.gui.screen() != null
-                || !(state.playerIsBers || Debug.Classes())) {
+                || !(state.playerIsBers || Debug.Classes())
+                || state.attackCooldown > 0
+        ) {
 
             state.wasPressed = attackKey.isDown();
             return;
@@ -77,6 +79,7 @@ public final class AttackHandler {
     ) {
 
         state.turn = true;
+        state.attackCooldown += 6.6/(1+state.attackSpeed/100);
         Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
 
         state.cameraUp = new Vec3(

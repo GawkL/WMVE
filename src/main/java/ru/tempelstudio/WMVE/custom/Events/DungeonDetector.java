@@ -13,14 +13,6 @@ public class DungeonDetector {
             state.inDungeon = false;
             return;
         }
-        Scoreboard scoreboard = client.level.getScoreboard();
-        for (PlayerTeam team : scoreboard.getPlayerTeams()) {
-            if (team == null) return;
-            if (RegexHelper.DUNGEON.matcher(team.getPlayerPrefix().getString()).find()) {
-                state.inDungeon = true;
-                break;
-            }
-            else state.inDungeon = false;
+        state.inDungeon = RegexHelper.DUNGEON.matcher(state.playerStringList.toString()).find();
         }
     }
-}

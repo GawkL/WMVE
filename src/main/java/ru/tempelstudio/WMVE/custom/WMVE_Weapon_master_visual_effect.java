@@ -12,10 +12,7 @@ import net.minecraft.network.chat.Component;
 
 // Математика и Векторы (Важное изменение: Vec3d -> Vec3)
 import ru.tempelstudio.WMVE.custom.Debug.Debug;
-import ru.tempelstudio.WMVE.custom.Events.AttackHandler;
-import ru.tempelstudio.WMVE.custom.Events.BerserkDetector;
-import ru.tempelstudio.WMVE.custom.Events.DungeonDetector;
-import ru.tempelstudio.WMVE.custom.Events.GenParticle;
+import ru.tempelstudio.WMVE.custom.Events.*;
 import ru.tempelstudio.WMVE.custom.Render.SlashRenderer;
 import ru.tempelstudio.WMVE.custom.Utils.SwingCalculator;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
@@ -38,7 +35,9 @@ public class WMVE_Weapon_master_visual_effect {
     private static void tick(Minecraft client) {
         if (client == null) return;
 
+        state.playerStringList = PlayerListHandler.playerStringList();
         DungeonDetector.detectDungeon(client, state);
+        AttackSpeedHandler.tick(state);
 
         if (client.player == null) return;
 
@@ -47,13 +46,22 @@ public class WMVE_Weapon_master_visual_effect {
             state.turn = false;
         }
 
+        if (state.attackCooldown > 0) state.attackCooldown--;
+
         if (!(state.inDungeon || Debug.Dungeon())) return;
 
         BerserkDetector.Check(client, state);
 
         if (state.swingRaw == 0) {
             double result = SwingCalculator.calculate(client);
-
+            if (state.timer > 0) {
+                state.timer--;
+                return;
+            }
+            if (state.timer == 0) {
+                state.timer--;
+                Minecraft.getInstance().getConnection().sendCommand("stats");
+            }
             if (result > 0) {
                 state.swingRaw = result;
 

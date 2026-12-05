@@ -14,23 +14,9 @@ import java.util.regex.Matcher;
 
 public class BerserkDetector {
 
-    private static List<PlayerInfo> playerList = new ArrayList<>();
-    private static List<String> playerStringList = new ArrayList<>();
-
     public static void Check (Minecraft client,ClientState state) {
         if (!state.playerIsBers) {
-            ClientPacketListener networkHandler = Minecraft.getInstance().getConnection();
-            if (networkHandler != null) {
-                playerList = networkHandler.getOnlinePlayers()
-                        .stream()
-                        .toList();
-                playerStringList = playerList.stream()
-                        .map(PlayerInfo::getTabListDisplayName)
-                        .filter(Objects::nonNull)
-                        .map(Component::getString)
-                        .map(String::strip)
-                        .toList();
-            }
+            List<String> playerStringList = state.playerStringList;
             String playerName = client.player.getName()
                     .getString();
 

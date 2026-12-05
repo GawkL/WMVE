@@ -10,7 +10,6 @@ import java.util.List;
 public class ClientState {
 
     public boolean turn;
-
     public double swingRaw;
     public double swing;
 
@@ -33,6 +32,10 @@ public class ClientState {
 
     public int timer = 40;
 
+    public double attackCooldown = 0;
+    public double attackSpeed = 0;
+
+    public List<String> playerStringList = new ArrayList<>();
     public List<Entity> attackedEntities = new ArrayList<>();
 
     public void resetAttack(){
