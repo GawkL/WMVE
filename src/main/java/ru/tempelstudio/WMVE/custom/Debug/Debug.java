@@ -22,6 +22,7 @@ public class Debug {
     private static boolean Classes = false;
     private static boolean Messages = false;
     private static boolean loaded = false;
+    private static boolean doSlashMarksSpawn = false;
 
     public static void load() {
         if (loaded) return;
@@ -39,6 +40,7 @@ public class Debug {
                 Dungeon = config.Dungeon;
                 Classes = config.Classes;
                 Messages = config.Messages;
+                doSlashMarksSpawn = config.doSlashMarksSpawn();
             }
         } catch (IOException | JsonSyntaxException | JsonIOException e) {
             System.err.println("[WMVE] Failed to load debug config: " + e.getMessage());
@@ -52,7 +54,8 @@ public class Debug {
             Config config = new Config(
                     Dungeon,
                     Classes,
-                    Messages
+                    Messages,
+                    doSlashMarksSpawn
             );
 
             try (Writer writer = Files.newBufferedWriter(CONFIG_FILE)) {
@@ -72,6 +75,12 @@ public class Debug {
     protected static void debugClasses(boolean b) {
         load();
         Classes = b;
+        save();
+    }
+
+    protected static void doSlashMarksSpawn(boolean b) {
+        load();
+        doSlashMarksSpawn = b;
         save();
     }
 
@@ -96,9 +105,15 @@ public class Debug {
         return Messages;
     }
 
+    public static boolean doSlashMarksSpawn() {
+        load();
+        return doSlashMarksSpawn;
+    }
+
     private record Config(
             boolean Dungeon,
             boolean Classes,
-            boolean Messages
+            boolean Messages,
+            boolean doSlashMarksSpawn
     ) {}
 }

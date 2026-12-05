@@ -24,6 +24,11 @@ public class DebugCommands {
                                 .executes(c -> debugMessages(c.getSource(), BoolArgumentType.getBool(c, "state")))
                         )
                 )
+                .then(ClientCommands.literal("doslashmarksspawn")
+                        .then(ClientCommands.argument("state", BoolArgumentType.bool())
+                                .executes(c -> doSlashMarksSpawn(c.getSource(), BoolArgumentType.getBool(c, "state")))
+                        )
+                )
         );
     }
 
@@ -42,6 +47,12 @@ public class DebugCommands {
     private static int debugMessages(FabricClientCommandSource source, boolean state) {
         Debug.debugMessages(state);
         source.sendFeedback(Component.literal("debugMessages set to: " + state));
+        return 1;
+    }
+
+    private static int doSlashMarksSpawn(FabricClientCommandSource source, boolean state) {
+        Debug.doSlashMarksSpawn(state);
+        source.sendFeedback(Component.literal("doSlashMarksSpawn set to: " + state));
         return 1;
     }
 }

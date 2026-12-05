@@ -25,7 +25,7 @@ public final class WMVERenderPipelines {
                                     new ColorTargetState(BlendFunction.TRANSLUCENT)
                             )
                             .withDepthStencilState(
-                                    new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false)
+                                    new DepthStencilState(CompareOp.ALWAYS_PASS, false)
                             )
                             .withCull(false)
                             .build()

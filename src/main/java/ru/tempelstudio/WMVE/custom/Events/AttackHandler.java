@@ -23,7 +23,7 @@ public final class AttackHandler {
                 client.options.keyAttack;
         if (!attackKey.isDown()
                 || state.wasPressed
-                || client.screen != null
+                || client.gui.screen() != null
                 || !(state.playerIsBers || Debug.Classes())) {
 
             state.wasPressed = attackKey.isDown();
@@ -77,7 +77,7 @@ public final class AttackHandler {
     ) {
 
         state.turn = true;
-        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
 
         state.cameraUp = new Vec3(
                 camera.upVector().x(),

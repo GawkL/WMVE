@@ -11,7 +11,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
+import ru.tempelstudio.WMVE.custom.Debug.Debug;
 import ru.tempelstudio.WMVE.custom.Render.SlashRenderer;
+import ru.tempelstudio.WMVE.custom.Render.SlashSequence;
 import ru.tempelstudio.WMVE.custom.Utils.EntityUtils;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
 import ru.tempelstudio.WMVE.custom.particles.CustomParticles;
@@ -37,6 +39,8 @@ public class GenParticle {
         BlockHitResult previous = null;
         float previousSize = 0;
         Vec3 previousSide = null;
+
+        SlashSequence sequence = new SlashSequence();
 
         for (double b = -i; b <= i; b += angleStep) {
             Vec3 target = ParticleMath.swingPoint(state, b);
@@ -64,7 +68,7 @@ public class GenParticle {
             Vec3 previousPoint = previous.getLocation();
             Direction oldFace = previous.getDirection();
 
-            float width = (previousSize + size) * 0.5f;
+            float width = (previousSize + size) * 1f;
 
             if (oldFace == face) {
                 boolean samePlane = ParticleMath.samePlane(
@@ -93,6 +97,7 @@ public class GenParticle {
 
                 if (samePlane
                         && endSide != null
+                        && Debug.doSlashMarksSpawn()
                         && hasSurfaceBetween(
                         client,
                         previousPoint,
@@ -101,6 +106,7 @@ public class GenParticle {
                 )) {
 
                     addMarkSegment(
+                            sequence,
                             previousPoint,
                             current,
                             result.getBlockPos(),
@@ -124,6 +130,9 @@ public class GenParticle {
 
             previous = result;
             previousSize = size;
+        }
+        if (!sequence.getMarks().isEmpty()) {
+            SlashRenderer.SEQUENCES.add(sequence);
         }
 
         // Расчёт места спавна партикла
@@ -250,6 +259,7 @@ public class GenParticle {
      * Геометрию четырёх вершин рассчитывает ParticleMath.
      */
     private static void addMarkSegment(
+            SlashSequence sequence,
             Vec3 from,
             Vec3 to,
             BlockPos blockPos,
@@ -258,6 +268,7 @@ public class GenParticle {
             Vec3 startSide,
             Vec3 endSide
     ) {
+
         for (Vec3[] quad : ParticleMath.calculateMarkQuads(
                 from,
                 to,
@@ -266,7 +277,7 @@ public class GenParticle {
                 startSide,
                 endSide
         )) {
-            SlashRenderer.MARKS.add(new SlashMark(
+            sequence.add(new SlashMark(
                     quad[0],
                     quad[1],
                     quad[2],
@@ -274,7 +285,8 @@ public class GenParticle {
                     blockPos,
                     face,
                     0,
-                    8000
+                    640,
+                    0
             ));
         }
     }

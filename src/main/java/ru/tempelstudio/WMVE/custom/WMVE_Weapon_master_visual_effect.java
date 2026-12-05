@@ -28,9 +28,7 @@ public class WMVE_Weapon_master_visual_effect {
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(WMVE_Weapon_master_visual_effect::tick);
 
-        LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(context -> {
-            SlashRenderer.render(context);
-        });
+        LevelRenderEvents.COLLECT_SUBMITS.register(SlashRenderer::render);
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> SlashRenderer.tick());
 
@@ -62,7 +60,7 @@ public class WMVE_Weapon_master_visual_effect {
                 if (Debug.Messages())
                     client.player.sendSystemMessage(Component.literal("Успех! Swing Range: " + state.swingRaw));
 
-                client.setScreen(null);
+                client.gui.setScreen(null);
             }
 
             return;

@@ -24,9 +24,9 @@ public final class SwingCalculator {
     public static double calculate(Minecraft client) {
         if (client == null ||
                 client.player == null ||
-                client.screen == null)
+                client.gui.screen() == null)
             return 0;
-        if (!(client.screen instanceof ContainerScreen containerScreen))
+        if (!(client.gui.screen() instanceof ContainerScreen containerScreen))
             return 0;
         Item.TooltipContext tooltipContext =
                 Item.TooltipContext.of(client.level);

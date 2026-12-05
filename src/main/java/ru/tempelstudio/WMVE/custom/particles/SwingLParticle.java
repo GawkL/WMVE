@@ -39,7 +39,7 @@ public class SwingLParticle extends SingleQuadParticle {
         this.gravity = 0.0f;
         this.alpha = 0.5f;
         this.scale(1);
-        Camera camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera();
+        Camera camera = net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera();
         this.fixedRotation.set(camera.rotation());
         this.fixedRotation.rotateX(net.minecraft.util.Mth.DEG_TO_RAD * -90.0F);
     }

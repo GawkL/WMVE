@@ -13,5 +13,6 @@ public record SlashMark(
         BlockPos blockPos,
         Direction face,
         int age,
-        int lifetime
+        int lifetime,
+        double progress
 ) {}
