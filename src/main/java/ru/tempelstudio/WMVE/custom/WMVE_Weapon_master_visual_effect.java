@@ -82,6 +82,7 @@ public class WMVE_Weapon_master_visual_effect {
         state.wasOpen = false;
         state.playerIsBers = false;
         state.inDungeon = false;
+        state.attackSpeed = 0;
         state.timer = 40;
     }
 }

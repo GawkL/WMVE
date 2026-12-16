@@ -22,7 +22,7 @@ public class Debug {
     private static boolean Classes = false;
     private static boolean Messages = false;
     private static boolean loaded = false;
-    private static boolean doSlashMarksSpawn = false;
+    private static boolean doSlashMarksSpawn = true;
 
     public static void load() {
         if (loaded) return;

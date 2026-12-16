@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 
 import ru.tempelstudio.WMVE.custom.Debug.Debug;
 import ru.tempelstudio.WMVE.custom.Render.SlashRenderer;
-import ru.tempelstudio.WMVE.custom.Render.SlashSequence;
+import ru.tempelstudio.WMVE.custom.particles.SlashSequence;
 import ru.tempelstudio.WMVE.custom.Utils.EntityUtils;
 import ru.tempelstudio.WMVE.custom.data.ClientState;
 import ru.tempelstudio.WMVE.custom.particles.CustomParticles;
@@ -138,7 +138,7 @@ public class GenParticle {
         // Расчёт места спавна партикла
         i = state.swing / 2.0;
 
-        Vec3 spawnPos = ParticleMath.slashParticleSpawnPoint(state, i);
+        Vec3 spawnPos = ParticleMath.slashParticleSpawnPoint(state, i, true);
 
         double x = spawnPos.x;
         double y = spawnPos.y;

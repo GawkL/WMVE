@@ -1,6 +1,4 @@
-package ru.tempelstudio.WMVE.custom.Render;
-
-import ru.tempelstudio.WMVE.custom.particles.SlashMark;
+package ru.tempelstudio.WMVE.custom.particles;
 
 import java.util.ArrayList;
 import java.util.List;

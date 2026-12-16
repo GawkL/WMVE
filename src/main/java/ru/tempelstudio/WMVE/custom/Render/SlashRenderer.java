@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 import ru.tempelstudio.WMVE.custom.particles.SlashMark;
+import ru.tempelstudio.WMVE.custom.particles.SlashSequence;
 
 import java.util.ArrayList;
 import java.util.List;

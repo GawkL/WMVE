@@ -9,7 +9,8 @@
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"Source code on GitHub": "https://github.com/GawkL/WMVE",
+		"Modrinth page" : "https://modrinth.com/mod/wmve-weaponmastervisualeffect"
 	},
 	"license": "GPL-3.0-or-later",
 	"icon": "assets/wmve/icon.png",
@@ -30,7 +31,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~26.2",
+		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-api": "*"
 	}

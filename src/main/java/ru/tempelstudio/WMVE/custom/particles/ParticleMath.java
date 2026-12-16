@@ -177,19 +177,22 @@ public final class ParticleMath {
     }
     public static Vec3 slashParticleSpawnPoint(
             ClientState state,
-            double distance
+            double distance, boolean doSide
     ) {
+        double swing = state.swing;
+        double side = doSide ? Math.sin(3.14/16) * -swing : 0;
+        side = 0; // Overworld WIP
         return new Vec3(
                 state.playerCenterPos.x
                         + state.playerRotation.x * distance
-                        + Math.cos(state.playerYaw),
+                        + Math.cos(state.playerYaw) * side,
 
                 state.playerCenterPos.y
                         + state.playerRotation.y * distance,
 
                 state.playerCenterPos.z
                         + state.playerRotation.z * distance
-                        + Math.sin(state.playerYaw)
+                        + Math.sin(state.playerYaw) * side
         );
     }
     public static Vec3 findConncectionPoint (

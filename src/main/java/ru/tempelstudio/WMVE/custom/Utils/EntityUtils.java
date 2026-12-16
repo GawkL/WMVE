@@ -10,7 +10,7 @@ import net.minecraft.world.entity.animal.rabbit.Rabbit;
 import net.minecraft.world.entity.animal.sheep.Sheep;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.Guardian;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.skeleton.WitherSkeleton;
@@ -33,7 +33,7 @@ public final class EntityUtils {
         return entity instanceof Skeleton
                 || entity instanceof Zombie
                 || entity instanceof Player && entity != player
-                || entity instanceof EnderMan
+                || entity instanceof Enderman
                 || entity instanceof WitherBoss
                 || entity instanceof WitherSkeleton
                 || entity instanceof Guardian
